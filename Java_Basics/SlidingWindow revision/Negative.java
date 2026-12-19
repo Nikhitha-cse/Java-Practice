@@ -3,34 +3,24 @@ public class Negative {
     public static void main(String[] args) {
         int[] a={12,-1,-7,8,-15,30,16,28};
         int k=3;
-        int[] res=new int[a.length-k+1];
-        List<Integer> index=new ArrayList<>();
-        for(int i=0;i<k;i++) {
-            if(a[i]<0) {
-                index.add(i);
+        int[] res=new int[a.length -k +1];
+        Queue<Integer> q=new LinkedList<>();
+        for(int i=0;i<a.length;i++) {
+            if(a[i] < 0) {
+                q.add(i);
             }
-        }
-        if(index.isEmpty()) {
-            res[0]=0;
-        } else{
-            res[0]=a[index.get(0)];
-        }
-        
-         for(int i=k;i<a.length;i++) {
-          if(!index.isEmpty() && index.get(0)==i-k){
-            index.remove(0);
-          }
-          
-            if(a[i]<0) {
-                index.add(i);
+            if(!q.isEmpty() && q.peek() < i-k+1){
+                q.poll();
             }
-        
-        if(index.isEmpty()){
-            res[i-k+1]=0;
-        } else{
-            res[i-k+1]=a[index.get(0)];
+            if(i >= k-1) {
+                if(!q.isEmpty()) {
+                    res[i-k+1]=a[q.peek()];
+                } else{
+                    res[i-k+1]=0;
+                }
+            }
+
         }
-         }
         System.out.println(Arrays.toString(res));
     }
 }
